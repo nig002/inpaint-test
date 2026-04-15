@@ -1,0 +1,36 @@
+[project]
+name = "inpaint-test"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "accelerate>=1.13.0",
+    "diffusers[torch]>=0.37.1",
+    "matplotlib>=3.10.8",
+    "pillow>=12.2.0",
+    "safetensors>=0.7.0",
+    "transformers>=5.5.4",
+    # add these two lines
+    "torch>=2.7.0",
+    "torchvision>=0.22.0",
+    "ipywidgets>=8.1.8",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.2.0",
+]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu128", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+torchvision = [
+    { index = "pytorch-cu128", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
